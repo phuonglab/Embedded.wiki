@@ -1,1 +1,13 @@
-sc
+= Linux utils
+:sectnums:
+
+== Error laptop show doesn't connect due to DNS
+
+
+* Check location of DNS configuration file
+* the lastest DNS version change location setting
+
+
+== Build package:
+
+make V=s -j4 feed/package/<name> {clean,compile,install}
