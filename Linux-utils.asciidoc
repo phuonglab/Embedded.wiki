@@ -5,6 +5,26 @@
 == ======= useful command ==========
 * fzf is a general-purpose command-line fuzzy finder
 
+* find all files containing specific text
+** Basic
+```sh
+grep -rnw '/path/to/somewhere/' -e 'pattern'
+```
+
+** This will only search through those files which have .c or .h extensions:
+```sh
+grep --include=\*.{c,h} -rnw '/path/to/somewhere/' -e "pattern"
+```
+
+** This will exclude searching all the files ending with .o extension:
+```sh
+grep --exclude=\*.o -rnw '/path/to/somewhere/' -e "pattern"
+```
+** For directories it's possible to exclude one or more directories using the --exclude-dir parameter. For example, this will exclude the dirs dir1/, dir2/ and all of them matching *.dst/:
+```sh
+grep --exclude-dir={dir1,dir2,*.dst} -rnw '/path/to/somewhere/' -e "pattern"
+```
+
 == ======= git ==========
 
 ```sh
