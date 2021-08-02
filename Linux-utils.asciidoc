@@ -1,5 +1,6 @@
 = Linux utils
 :sectnums:
+:toc: 
 
 == ======= useful command ==========
 * fzf is a general-purpose command-line fuzzy finder
