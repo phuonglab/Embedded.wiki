@@ -1,5 +1,6 @@
 = Linux utils
 :sectnums:
+:toc: 
 
 == Error laptop show doesn't connect due to DNS
 
