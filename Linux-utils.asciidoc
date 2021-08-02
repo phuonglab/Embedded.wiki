@@ -3,7 +3,8 @@
 :toc: 
 
 == ======= useful command ==========
-* fzf is a general-purpose command-line fuzzy finder
+* https://github.com/junegunn/fzf[fzf] is a general-purpose command-line fuzzy finder
+
 
 * find all files containing specific text
 ** Basic
