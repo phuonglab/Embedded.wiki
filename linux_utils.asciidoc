@@ -1,0 +1,54 @@
+= Linux utils
+:sectnums:
+
+== ======= useful command ==========
+* fzf is a general-purpose command-line fuzzy finder
+
+== ======= git ==========
+
+```sh
+$ git clean -fd
+git clean -f
+git apply --whitespace=nowarn  ~/br_lge_extensions.patch
+git reset --hard HEAD
+git clone --recursive
+```
+
+== ======= lighttpd ==========
+* Enable ssl
+```sh
+cd /etc/lighttpd/certs
+openssl req -new -x509 -keyout lighttpd.pem -out lighttpd.pem -days 365 -nodes
+chmod 400 lighttpd.pem
+```
+=> Change *common name* during generate `lighttpd.pem` key to matching domain name `192.168.123.196`
+
+* Then edit /etc/lighttpd/lighttpd.conf and add:
+```sh
+$SERVER["socket"] == ":443" {
+  ssl.engine = "enable" 
+  ssl.pemfile = "/etc/lighttpd/certs/lighttpd.pem" 
+}
+```
+* Curl test:
+```sh
+echo "" | openssl s_client -servername 192.168.123.196 -connect 192.168.123.196:443 2>/dev/null </dev/null |  sed -ne '/-BEGIN CERTIFICATE-/,/-END CERTIFICATE-/p' > client.key
+curl -v --cacert client.key https://192.168.123.196:443/deviceInfo 
+```
+
+== ======= remote develop ==========
+* Use ssh without password
+```sh
+$ssh-keygen -t rsa
+$ssh-copy-id -i ~/.ssh/id_rsa.pub {user}@{host}
+```
+
+* Download a single file from a remote ftp server to your machine:
+```sh
+$sftp {user}@{host}:{remoteFileName} {localFileName}
+```
+* Upload a single file from your machine to a remote ftp server:
+```sh
+$sftp {user}@{host}:{remote_dir} <<< $'put {local_file_path}'
+```
+
