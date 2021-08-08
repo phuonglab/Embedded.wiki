@@ -26,3 +26,63 @@ curl -v --cacert client.key https://192.168.123.196:443/deviceInfo
 
 == ======= IDE ==========
 === CLion: A Cross-Platform IDE for C and C++ by JetBrains
+
+== ======= Gstreamer and OpenCV ==========
+* Server
+** Format I420
+```shell
+gst-launch-1.0 v4l2src device=/dev/video0 ! \
+	video/x-raw, format=I420, \
+	width=640, height=480, framerate=15/1 ! \
+	videoconvert ! videoscale ! video/x-raw, width=320, height=240 ! \
+	rtpvrawpay ! udpsink host=127.0.0.1 port=5002
+```
+
+** Format RGB
+```shell
+gst-launch-1.0 v4l2src device=/dev/video0 ! \
+	video/x-raw,format=RGB, \
+	width=640,height=480,framerate=15/1 ! \
+	videoconvert ! videoscale ! video/x-raw, width=320, height=240 ! \
+	rtpvrawpay ! udpsink host=127.0.0.1 port=5002 sync=false
+
+```
+** Use cv::VideoWriter
+```
+std::string gstreamer_pipeline(int device, int capture_width, int capture_height, int framerate, int display_width, int display_height) {
+    return
+            " v4l2src device=/dev/video"+ std::to_string(device) + " !"
+            " video/x-raw, format=BGR, "
+            " width=(int)" + std::to_string(capture_width) + ","
+            " height=(int)" + std::to_string(capture_height) + ","
+            " framerate=(fraction)" + std::to_string(framerate) +"/1 !"
+            " videoconvert ! videoscale !"
+            " video/x-raw,"
+            " width=(int)" + std::to_string(display_width) + ","
+            " height=(int)" + std::to_string(display_height) + " ! appsink";
+}
+
+```
+```C++
+cv::VideoWriter out("appsrc ! videoconvert ! video/x-raw, format=I420, width=320, height=240, framerate=15/1 ! rtpvrawpay ! udpsink host=127.0.0.1 port=5002",
+                                            cv::CAP_GSTREAMER,0,15,cv::Size(320,240));
+```
+
+## Client
+```shell
+gst-launch-1.0 udpsrc port="5002" \
+	caps="application/x-rtp, media=(string)video, encoding-name=(string)RAW, sampling=(string)YCbCr-4:2:0, \
+	width=(string)320, height=(string)240, framerate=15/1 " ! \
+	rtpjitterbuffer ! rtpvrawdepay ! queue ! \
+	videoconvert ! videoscale ! video/x-raw, width=320, height=240 ! autovideosink sync=false
+```
+
+```shell
+gst-launch-1.0 udpsrc port="5002" \
+	caps="application/x-rtp, media=(string)video, playload=(int)96 , clock-rate=(int)90000, \
+	encoding-name=(string)RAW, sampling=(string)RGB, depth=(string)8, \
+	width=(string)320, height=(string)240, framerate=15/1" ! \
+	rtpjitterbuffer ! rtpvrawdepay ! queue ! \
+	videoconvert ! videoscale ! video/x-raw, width=320, height=240 ! autovideosink sync=false
+```
+
