@@ -4,6 +4,7 @@
 
 == ======= lighttpd ==========
 * Enable ssl
+** Generate certification files
 ```sh
 cd /etc/lighttpd/certs
 openssl req -new -x509 -keyout lighttpd.pem -out lighttpd.pem -days 365 -nodes
@@ -11,17 +12,27 @@ chmod 400 lighttpd.pem
 ```
 => Change *common name* during generate `lighttpd.pem` key to matching domain name `192.168.123.196`
 
-* Then edit /etc/lighttpd/lighttpd.conf and add:
+** edit /etc/lighttpd/lighttpd.conf and add:
 ```sh
 $SERVER["socket"] == ":443" {
   ssl.engine = "enable" 
   ssl.pemfile = "/etc/lighttpd/certs/lighttpd.pem" 
 }
 ```
-* Curl test:
+** Curl test:
 ```sh
 echo "" | openssl s_client -servername 192.168.123.196 -connect 192.168.123.196:443 2>/dev/null </dev/null |  sed -ne '/-BEGIN CERTIFICATE-/,/-END CERTIFICATE-/p' > client.key
 curl -v --cacert client.key https://192.168.123.196:443/deviceInfo 
+```
+
+* Enable download
+```sh
+$HTTP["url"] =~ "^/logs($|/)" {
+    dir-listing.activate = "enable"
+    alias.url += (
+        "/logs" => "/tmp/var/run/www/logs" 
+    )
+}
 ```
 
 == ======= IDE ==========
@@ -68,7 +79,8 @@ cv::VideoWriter out("appsrc ! videoconvert ! video/x-raw, format=I420, width=320
                                             cv::CAP_GSTREAMER,0,15,cv::Size(320,240));
 ```
 
-## Client
+* Client
+** I420 format
 ```shell
 gst-launch-1.0 udpsrc port="5002" \
 	caps="application/x-rtp, media=(string)video, encoding-name=(string)RAW, sampling=(string)YCbCr-4:2:0, \
@@ -76,7 +88,7 @@ gst-launch-1.0 udpsrc port="5002" \
 	rtpjitterbuffer ! rtpvrawdepay ! queue ! \
 	videoconvert ! videoscale ! video/x-raw, width=320, height=240 ! autovideosink sync=false
 ```
-
+** RGB format
 ```shell
 gst-launch-1.0 udpsrc port="5002" \
 	caps="application/x-rtp, media=(string)video, playload=(int)96 , clock-rate=(int)90000, \
