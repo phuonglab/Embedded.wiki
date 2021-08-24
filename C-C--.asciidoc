@@ -1,0 +1,15 @@
+= C/C++
+:sectnums:
+:toc: 
+
+== ========= Tuples in C++ ==================
+
+
+== ======== Use std::visit with multiple variants and parameters ==============
+
+``` shell
+CONFIG+=object_parallel_to_source
+QMAKE_CXXFLAGS += -std=c++11
+unix:OBJECTS_DIR = ./tmp
+unix|win32: LIBS += -lpthread -lwebsockets -lrestbed -levent -luuid
+```
