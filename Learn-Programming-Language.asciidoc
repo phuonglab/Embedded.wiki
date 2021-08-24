@@ -2,10 +2,10 @@
 :sectnums:
 :toc: 
 
-== ========= Tuples in C++ ==================
+== Tuples in C++
 
 
-== ======== Use std::visit with multiple variants and parameters in C++ ==============
+== std::visit with multiple variants and parameters in C++
 
 ``` shell
 CONFIG+=object_parallel_to_source
