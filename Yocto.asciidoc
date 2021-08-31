@@ -38,4 +38,11 @@ https://elinux.org/Bitbake_Cheat_Sheet[Bitbake Cheat Sheet]
 
 https://community.nxp.com/t5/i-MX-Processors-Knowledge-Base/Useful-bitbake-commands/ta-p/1128559[Useful bitbake commands]
 
-== Numbered Section
+== Control the number of parallel builds
+
+* add this lines to file [your_yocto_build_dir]/conf/local.conf
+```
+BB_NUMBER_THREADS = "2"
+PARALLEL_MAKE = "-j 2"
+```
+* run command source setup-environment ./your_build_folder
