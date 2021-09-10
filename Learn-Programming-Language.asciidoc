@@ -9,7 +9,7 @@
 ** std::tuple is a type that can bind fixed size heterogeneous values together. We need to specify the type of elements as template parameter while creating tuple object.
 
 * Creating a std::tuple object
-	``` C++
+	```C++
 	// C++11
 	std:::tuple<int, string> my_tuple(1, "test");
 	// C++17
