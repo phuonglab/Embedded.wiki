@@ -30,7 +30,7 @@ int a, string b;
 std::tie(a,b) = my_tuple;
 ```
 
-** In C++17
+** C++17
 ```C++
 auto [a, b] = my_tuple;
 ```
