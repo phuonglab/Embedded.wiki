@@ -54,12 +54,19 @@ if (auto [itelem, success] = mymap.insert(std::pair(‘a’, 100)); success) {
 }
 ```
 * Iterating over a compound collection
+** C++11
 ```C++
-// C++11
 for (const auto& entry : mymap) {
     auto& key = entry.first;
     auto& value = entry.second;
     // Process entry
 }
 ```
+** C++17
+```C++
+for (const auto&[key, value] : mymap) {
+    // Process entry using key and value
+}
+```
+
 
