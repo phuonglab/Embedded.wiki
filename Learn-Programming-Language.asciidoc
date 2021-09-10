@@ -9,7 +9,7 @@
 ** std::tuple is a type that can bind fixed size heterogeneous values together. We need to specify the type of elements as template parameter while creating tuple object.
 
 * Creating a std::tuple object
-	``` shell
+	``` C++
 	// C++11
 	std:::tuple<int, string> my_tuple(1, "test");
 	// C++17
@@ -19,25 +19,25 @@
 * Getting elements from a std::tuple
 
 ** In C++11
-```
+```C++
 int iVal = std::get<0>(my_tuple);
 int iVal = std::get<int>(my_tuple);
 ```
 
 ** Use tie
-```
+```C++
 int a, string b;
 std::tie(a,b) = my_tuple;
 ```
 
 ** In C++17
-```
+```C++
 auto [a, b] = my_tuple;
 ```
 
 == std::visit with multiple variants and parameters in C++
 
-``` shell
+```
 CONFIG+=object_parallel_to_source
 QMAKE_CXXFLAGS += -std=c++11
 unix:OBJECTS_DIR = ./tmp
