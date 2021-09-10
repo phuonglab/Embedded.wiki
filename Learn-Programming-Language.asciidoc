@@ -31,6 +31,8 @@ std::tie(a,b) = my_tuple;
 auto [a, b] = my_tuple;
 ```
 
+* tuple_element
+
 == std::visit with multiple variants and parameters in C++
 
 ```
