@@ -45,3 +45,21 @@ unix|win32: LIBS += -lpthread -lwebsockets -lrestbed -levent -luuid
 == Variadic templates and template parameter packs
 * Hiding C++ template parameter packs in a tuple
 
+== Structured Bindings
+* Returning compound objects
+```C++
+// C++17
+if (auto [itelem, success] = mymap.insert(std::pair(‘a’, 100)); success) {
+    // Insert success
+}
+```
+* Iterating over a compound collection
+```C++
+// C++11
+for (const auto& entry : mymap) {
+    auto& key = entry.first;
+    auto& value = entry.second;
+    // Process entry
+}
+```
+
