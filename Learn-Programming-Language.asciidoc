@@ -3,7 +3,37 @@
 :toc: 
 
 == Tuples in C++
+* what is std::tuple and why do we need it ?
+** A tuple is an object that can hold a number of elements. The elements can be different data types. The elements of tuples are initialized as arguments in the order in which they will be accessed.
 
+** std::tuple is a type that can bind fixed size heterogeneous values together. We need to specify the type of elements as template parameter while creating tuple object.
+
+* Creating a std::tuple object
+	``` shell
+	// C++11
+	std:::tuple<int, string> my_tuple(1, "test");
+	// C++17
+	std::tuple my_tuple(1, "test");
+	```
+
+* Getting elements from a std::tuple
+
+** In C++11
+```
+int iVal = std::get<0>(my_tuple);
+int iVal = std::get<int>(my_tuple);
+```
+
+** Use tie
+```
+int a, string b;
+std::tie(a,b) = my_tuple;
+```
+
+** In C++17
+```
+auto [a, b] = my_tuple;
+```
 
 == std::visit with multiple variants and parameters in C++
 
@@ -13,3 +43,5 @@ QMAKE_CXXFLAGS += -std=c++11
 unix:OBJECTS_DIR = ./tmp
 unix|win32: LIBS += -lpthread -lwebsockets -lrestbed -levent -luuid
 ```
+
+== Parameter packs
