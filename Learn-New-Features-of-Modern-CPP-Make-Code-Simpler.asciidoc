@@ -42,4 +42,6 @@ unix:OBJECTS_DIR = ./tmp
 unix|win32: LIBS += -lpthread -lwebsockets -lrestbed -levent -luuid
 ```
 
-== Parameter packs
+== Variadic templates and template parameter packs
+* Hiding C++ template parameter packs in a tuple
+
