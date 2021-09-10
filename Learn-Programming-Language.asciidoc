@@ -22,10 +22,6 @@
 ```C++
 int iVal = std::get<0>(my_tuple);
 int iVal = std::get<int>(my_tuple);
-```
-
-** Use tie
-```C++
 int a, string b;
 std::tie(a,b) = my_tuple;
 ```
