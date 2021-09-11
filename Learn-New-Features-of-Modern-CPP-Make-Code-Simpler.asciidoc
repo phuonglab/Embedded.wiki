@@ -2,7 +2,7 @@
 :sectnums:
 :toc: 
 
-== Tuples
+== Tuples(like c struct)
 * what is std::tuple and why do we need it ?
 ** A tuple is an object that can hold a number of elements. The elements can be different data types. The elements of tuples are initialized as arguments in the order in which they will be accessed.
 
