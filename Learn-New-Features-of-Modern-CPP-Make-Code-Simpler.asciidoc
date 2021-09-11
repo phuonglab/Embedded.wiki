@@ -80,4 +80,7 @@ for (const auto&[key, value] : mymap) {
 }
 ```
 
+== Smart pointer
+* Assign nullptr_t to free up memory object becomes empty, with the same behavior as if calling reset();
 
+	
