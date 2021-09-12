@@ -31,12 +31,8 @@ std::tie(a,b) = my_tuple;
 auto [a, b] = my_tuple;
 ```
 
-* Get get N-th type from a tuple
-
-
-Using std::tuple_element
-
-Possible implementation
+* Get get N-th type from a tuple : std::tuple_element
+** Possible implementation
 ```C++
 auto mytuple = std::make_tuple (10,'a', true);
 std::tuple_element<1,decltype(mytuple)>::type first;
@@ -44,7 +40,36 @@ std::tuple_element<1,decltype(mytuple)>::type first;
 std::tuple_element<1, std::tuple>::type first;
 ```
 
-== std::visit with multiple variants and parameters in C++
+* Example
+** Function use template parameter packs as argument
+```C++
+template<typename ...Ts>
+int test(Ts...Args) {
+  // capture the Args into a std::tuple for get types or value
+  std::tuple<Ts...> input(Args...);
+
+  // get 2nd arg
+  std::cout << std::get<2>(input) << std::endl;
+
+  // get type of 1st arg 
+  std::cout << "type id: " << typeid(typename std::tuple_element<1, decltype(input)>::type).name() << std::endl;
+  typename std::tuple_element<0, decltype(input)>::type test = 15;
+  std::cout << "test: " << test << std::endl;
+}
+int main() {
+  test(12, true, "String");
+  return 0;
+}
+```
+
+** Output
+```Shell
+String
+type id: b
+test: 15
+```
+
+== std::variant and std::visit(safer union)
 
 ```
 CONFIG+=object_parallel_to_source
