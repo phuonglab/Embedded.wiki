@@ -108,4 +108,29 @@ for (const auto&[key, value] : mymap) {
 == Smart pointer
 * Assign nullptr_t to free up memory object becomes empty, with the same behavior as if calling reset();
 
-	
+
+== Tips and Tricks
+* Overload function
+** Syntax
+```C++
+template<class... Ts>
+struct overload : Ts... { using Ts::operator()...; };
+template<class... Ts>
+overload(Ts...) -> overload<Ts...>;
+```
+** Test code
+```C++
+int main() {
+  auto visitor = overload {
+      [](auto arg) { std::cout << arg << std::endl; },
+      [](const std::string& arg) { std::cout << arg << std::endl; },
+      [](bool& arg) { std::cout << "thesis bool" << std::endl; arg = true;},
+  };
+  visitor(150);
+  return 0;
+}
+```
+** Output
+```Shell
+150
+```
