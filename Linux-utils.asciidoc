@@ -72,7 +72,7 @@ $ iptables -A FORWARD -o eth1 -j ACCEPT
 
 [NOTE]
 ====
-By default, the IPv4 policy in Red Hat Enterprise Linux kernels disables support for IP forwarding, which prevents boxes running Linux from functioning as dedicated edge routers. To enable IP forwarding, run the following command:
+By default, the IPv4 policy in Linux kernels disables support for IP forwarding, which prevents boxes running Linux from functioning as dedicated edge routers. To enable IP forwarding, run the following command:
 
 ```sh
 $ sysctl -w net.ipv4.ip_forward=1
