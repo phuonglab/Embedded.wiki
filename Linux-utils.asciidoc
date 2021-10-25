@@ -128,3 +128,21 @@ iptables -t nat -A PREROUTING -i eth0 -p tcp --dport 80 -j DNAT \ --to-destinati
 ```
 
 With this command, all HTTP connections to port 80 from the outside of the LAN are routed to the HTTP server on a separate network from the rest of the internal network. This form of network segmentation can prove safer than allowing HTTP connections to a machine on the network. If the HTTP server is configured to accept secure connections, then port 443 must be forwarded as well. 
+
+== Utility tools
+
+=== Check Disk Space with `NCurses Disk Usage`
+* Homepage:
+https://dev.yorhel.nl/ncdu[]
+
+* Install
+    ```sh
+    apt-get install ncdu
+    ```
+
+* Run
+    ```sh
+    ncdu -x /
+    ```
+
+ 
