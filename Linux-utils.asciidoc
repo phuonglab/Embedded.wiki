@@ -81,3 +81,9 @@ https://dev.yorhel.nl/ncdu[]
 === Simple terminal UI for git commands
 
  * Homepage: https://github.com/jesseduffield/lazygit
+
+nslookup google.com | sed -n '/Name:/{x;n;p;d;}; x' | awk '{print $2}'
+https://unix.stackexchange.com/questions/206886/print-previous-line-after-a-pattern-match-using-sed/206887#206887
+https://stackoverflow.com/questions/13777387/check-for-ip-validity
+grep -oE '((1?[0-9][0-9]?|2[0-4][0-9]|25[0-5])\.){3}(1?[0-9][0-9]?|2[0-4][0-9]|25[0-5])' messages
+https://stackoverflow.com/questions/14928573/sed-how-to-extract-ip-address-using-sed
