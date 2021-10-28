@@ -63,3 +63,38 @@ iptables rules can be set to route traffic to certain machines, such as a dedica
   iptables -t nat -A PREROUTING -i eth0 -p tcp --dport 80 -j DNAT \ --to-destination 10.0.4.2:80
   ```
 With this command, all HTTP connections to port 80 from the outside of the LAN are routed to the HTTP server on a separate network from the rest of the internal network. This form of network segmentation can prove safer than allowing HTTP connections to a machine on the network. If the HTTP server is configured to accept secure connections, then port 443 must be forwarded as well.
+
+== WiFi Ethernet shared through LAN
+* Install `dnsmasq`
+  ```sh
+  sudo apt-get install dnsmasq
+  ```
+* Assign eth0 an IP address. Open /etc/dhcpcd.conf with a text editor and add this at the bottom.
+  ```sh
+  interface eth0
+  static ip_address=192.168.4.1/24
+  ```
+* Config dnsmasg
+  ** Save original dnsmasq.conf
+  ```sh
+  sudo mv /etc/dnsmasq.conf /etc/dnsmasq.conf.orig
+  ```
+  ** Open /etc/dnsmasq.conf with a text editor and add this
+  ```sh
+  interface=eth0
+  dhcp-range=192.168.4.8,192.168.4.250,255.255.255.0,12h
+  ```
+  ** Enable IP forwarding, run the following command:
+  ```sh
+  $ sysctl -w net.ipv4.ip_forward=1
+  Or edit /etc/sysctl.conf and uncomment
+  net.ipv4.ip_forward=1
+  ```
+  * Allow LAN nodes with private IP addresses to communicate with external public networks
+  ```sh
+  iptables -t nat -A  POSTROUTING -o wlan0 -j MASQUERADE
+  ```
+  * Check the status of dnsmasq.conf.
+  ```sh
+  sudo service dnsmasq status
+  ```
