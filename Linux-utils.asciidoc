@@ -87,3 +87,8 @@ https://unix.stackexchange.com/questions/206886/print-previous-line-after-a-patt
 https://stackoverflow.com/questions/13777387/check-for-ip-validity
 grep -oE '((1?[0-9][0-9]?|2[0-4][0-9]|25[0-5])\.){3}(1?[0-9][0-9]?|2[0-4][0-9]|25[0-5])' messages
 https://stackoverflow.com/questions/14928573/sed-how-to-extract-ip-address-using-sed
+
+https://www.putorius.net/ipset-iptables-rules-for-hostname.html
+https://confluence.jaytaala.com/display/TKB/Using+ipset+to+block+IP+addresses+-+firewall
+https://www.linuxjournal.com/content/advanced-firewall-configurations-ipset
+https://forum.openwrt.org/t/blocking-ips-based-on-their-domain-names-doesnt-work-for-all-my-ipsets/69790
