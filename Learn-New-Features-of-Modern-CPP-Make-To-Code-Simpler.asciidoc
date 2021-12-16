@@ -71,6 +71,14 @@ test: 15
 
 == std::variant and std::visit(safer union)
 
+* Types:
+
+** Check type of variant 
+std::holds_alternative
+
+** compile-time indexed access to the types 
+std::variant_alternative
+
 ```
 CONFIG+=object_parallel_to_source
 QMAKE_CXXFLAGS += -std=c++11
