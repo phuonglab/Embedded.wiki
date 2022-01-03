@@ -35,6 +35,11 @@ grep --exclude=\*.o -rnw '/path/to/somewhere/' -e "pattern"
 ```sh
 grep --exclude-dir={dir1,dir2,*.dst} -rnw '/path/to/somewhere/' -e "pattern"
 ```
+* find and replace text by cmd
+```sh
+perl -i -p -e 's{home/osboxes/vwtm_ut/}{"new sting"}g' ~/MicroSAR.patch
+
+```
 
 == ======= git ==========
 
@@ -61,6 +66,12 @@ $sftp {user}@{host}:{remoteFileName} {localFileName}
 ```sh
 $sftp {user}@{host}:{remote_dir} <<< $'put {local_file_path}'
 ```
+
+* ssh and drobear for embedded target
+** cross compile drobear
+** copy dropbear dropbearkey
+** use dropbearkey to generate key
+** run drobear
 
 == Utility tools
 
