@@ -38,18 +38,20 @@ grep --exclude-dir={dir1,dir2,*.dst} -rnw '/path/to/somewhere/' -e "pattern"
 * find and replace text by cmd
 ```sh
 perl -i -p -e 's{home/osboxes/vwtm_ut/}{"new sting"}g' ~/MicroSAR.patch
-
 ```
 
 == ======= git ==========
-
+* Commands
 ```sh
-$ git clean -fd
+git clean -fd
 git clean -f
 git apply --whitespace=nowarn  ~/br_lge_extensions.patch
 git reset --hard HEAD
 git clone --recursive
 ```
+
+* LazyGit - Simple terminal UI for git commands
+** Homepage: https://github.com/jesseduffield/lazygit
 
 == Remote develop
 * Use ssh without password
@@ -80,18 +82,28 @@ $sftp {user}@{host}:{remote_dir} <<< $'put {local_file_path}'
 https://dev.yorhel.nl/ncdu[]
 
 * Install
-    ```sh
-    apt-get install ncdu
-    ```
+```sh
+apt-get install ncdu
+```
 
 * Run
-    ```sh
-    ncdu -x /
-    ```
+```sh
+ncdu -x /
+```
 
-=== Simple terminal UI for git commands
+=== FZF - A command-line fuzzy finder
+ * Homepage: https://github.com/junegunn/fzf
 
- * Homepage: https://github.com/jesseduffield/lazygit
+=== Zsh configuration
+* Oh My Zsh
+* powerlevel10k
+
+=== Themes
+* Nord
+* Dracula 
+
+=== Kitty - The fast, feature-rich, GPU based terminal emulator
+* Homepage: https://sw.kovidgoyal.net/kitty/
 
 nslookup google.com | sed -n '/Name:/{x;n;p;d;}; x' | awk '{print $2}'
 https://unix.stackexchange.com/questions/206886/print-previous-line-after-a-pattern-match-using-sed/206887#206887
