@@ -9,7 +9,7 @@
 [width="auto"]
 |===
 |      bitbake command | Description
-|bitbake <package> -c <task>|Execute a particular package's task. Default Tasks names: fetch, unpack, patch, configure, compile, install, package, package_write, configme, kernel_configcheck, compile_kernelmodules, clean, cleanall, cleansstate, and build.
+|bitbake <package> -c <task>|Execute a particular package's task. Default Tasks names: fetch, unpack, patch, configure, compile, install, package, package_write, configme, kernel_configcheck, compile_kernelmodules, clean, cleanall, cleansstate, and build, listtasks, populate_sysroot.
 
 Example: To (force) compiling a kernel and then build, type:
 
