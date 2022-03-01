@@ -1,0 +1,23 @@
+= Linux utils
+:sectnums:
+:toc: 
+ifdef::env-github[]
+:imagesdir:
+ https://gist.githubusercontent.com/path/to/gist/revision/dir/with/all/images
+:tip-caption: :bulb:
+:note-caption: :information_source:
+:important-caption: :heavy_exclamation_mark:
+:caution-caption: :fire:
+:warning-caption: :warning:
+endif::[]
+
+
+== ======= Nvim ==========
+=== Notes:
+
+* After Packer sync, need update treesitter manual `:TSUpdate`
+
+=== Key maps
+
+* https://github.com/junegunn/fzf[fzf] is a general-purpose command-line fuzzy finder
+
