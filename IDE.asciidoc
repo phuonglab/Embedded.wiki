@@ -20,6 +20,7 @@ endif::[]
 === Key maps
 
 * highlight current word under cursor but not Jump like *#
+
 <Leader>*
 <Leader>#
 
