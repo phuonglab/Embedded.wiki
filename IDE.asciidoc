@@ -19,5 +19,9 @@ endif::[]
 
 === Key maps
 
+* highlight current word under cursor but not Jump like *#
+<Leader>*
+<Leader>#
+
 * https://github.com/junegunn/fzf[fzf] is a general-purpose command-line fuzzy finder
 
