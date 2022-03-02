@@ -143,6 +143,23 @@ int main() {
 150
 ```
 
+* local time with timezone
+** time string:
+Use localtime -> format string with `std::strftime` 
+```cpp
+std::tm tm_time;
+char date_buf[64];
+auto now = std::chrono::system_clock::now();
+auto time_tt = std::chrono::system_clock::to_time_t(now);
+::localtime_r(&time_tt, &tm_time);
+std::strftime(date_buf, sizeof(date_buf), "%Y-%m-%d %H:%M:%S", &tm_time);
+```
+** epoch format: "timezone" is defined in <time.h>
+```cpp
+timestamp = mktime(&tm_time) - timezone;
+```
+
+
 Ref:
 
 https://www.oreilly.com/content/c17-upgrades-you-should-be-using-in-your-code/
